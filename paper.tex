@@ -1,0 +1,72 @@
+% Copyright 2026 Ronak Patel (Avon Labs). SPDX-License-Identifier: Apache-2.0
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ronak Patel (Avon Labs)},pdftitle={Bipartite equality in the spanning-tree leaf bound of DeLaViña and Waller}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Bipartite equality in the spanning-tree leaf bound of DeLaViña and Waller}
+\author{Ronak Patel (Avon Labs)}
+\date{November 27, 2026}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $L$ be the maximum number of leaves in a spanning tree, $b$ the maximum order of an induced bipartite subgraph, and $\alpha$ the independence number. DeLaViña and Waller asked which graphs attain $L+b=2\alpha+1$. For connected bipartite graphs of order at least two, equality holds exactly when one part consists of vertices of degree at most two and every vertex of the opposite part is a cut vertex. This extends the known classification for trees to bipartite graphs containing cycles. We also characterize the equation $L+n=2\alpha+1$ among all connected graphs of order $n\ge2$. Both equivalences have formal proofs in Lean~4.
+\end{abstract}
+\section{Equality and cut vertices}
+All graphs are finite, simple and connected. A leaf has degree one in the specified tree. A cut vertex is a vertex whose deletion disconnects the graph. In Theorem~3 of their 2008 paper, DeLaViña and Waller proved that $L+b\ge2\alpha+1$ and exhibited odd paths attaining equality. They asked for a characterization of equality at the end of the paper~\cite{dw}. Lemańska had already classified the extremal trees in an equivalent formulation~\cite[Theorems 1--2]{lemanska}. An earlier Lean proof by vjdad4m gives the vertex-degree criterion for trees and the underlying degree identity~\cite{treelean}. We extend the classification to all connected bipartite graphs. Our proof first addresses an equation involving only the order, the independence number and spanning trees.
+\begin{theorem}\label{main}
+Suppose $G$ has order $n\ge2$. Then $L+n=2\alpha+1$ if and only if $G$ admits a bipartition $(A,B)$ such that
+\begin{enumerate}
+\item every vertex in $A$ has degree at most two in $G$, and
+\item every vertex in $B$ is a cut vertex of $G$.
+\end{enumerate}
+In this case $|A|=\alpha$ and every spanning tree has $|A|-|B|+1$ leaves, all in $A$.
+\end{theorem}
+Since $b=n$ for bipartite graphs, the same two conditions characterize equality in Theorem~3 on that class. They give a recognition algorithm. Compute the two color classes and the cut vertices, then test each choice of $A$. For example, on an odd path of order at least three, put both endpoints in $A$. The degree bound holds and every vertex of the opposite class is internal to the path. For examples with arbitrary cycle rank, start with a connected simple graph $H$ having $h\ge2$ vertices and $q$ edges. Subdivide each edge once and attach a new leaf to each original vertex. The $h$ original vertices are cut vertices. The $h+q$ added vertices form the opposite color class and have degree at most two. Thus $\alpha=h+q$ and every spanning tree has $q+1$ leaves.
+
+For a tree of order at least three, a weakly connected dominating set is exactly a vertex cover: the spanning subgraph consisting of the edges incident to the set must retain every tree edge to be connected. Consequently its minimum size is $n-\alpha$. Writing $n_1$ for the number of leaves, Lemańska's equality $2\gamma_w=n+1-n_1$ becomes $n+L=2\alpha+1$. Her construction joins stars by identifying leaves~\cite{lemanska}. A second antecedent is Fajtlowicz's bound $L\ge n+1-2\nu$, with $\nu$ the matching number~\cite{fajt}. In bipartite graphs Kőnig's theorem gives $\nu=n-\alpha$, yielding the numerical inequality studied here.
+
+\section{Proof}
+For a tree $T$ and an independent vertex set $A$, write $F_A$ for the set of leaves in $A$ and $e_A$ for the number of edges with one end in $A$ and the other outside. The next identity is the crossing-edge form of the earlier tree slack identity~\cite{treelean}.
+\begin{lemma}\label{sum}
+If $T$ has order $n\ge2$ then
+\[
+ 2|A|+\sum_{a\in A}\max\{d_T(a)-2,0\}=e_A+|F_A|.
+\]
+Consequently $n+|\operatorname{leaves}(T)|\ge2|A|+1$. Equality holds precisely when every edge crosses the partition $(A,V\setminus A)$, each $a\in A$ has tree degree at most two, and all the leaves belong to $A$.
+\end{lemma}
+\begin{proof}
+Each vertex of $T$ has positive degree. For a positive integer $d$, one has $2+\max\{d-2,0\}=d+\mathbf1_{d=1}$. Sum over $A$. Independence counts every crossing edge once in the degree sum. The two upper bounds $e_A\le n-1$ and $|F_A|\le|\operatorname{leaves}(T)|$ give the inequality. The stated conditions express equality in both bounds and vanishing of the nonnegative sum.
+\end{proof}
+For a color class of a tree, the resulting lower bound on the number of leaves in that class also appears in Montgomery, Pavez-Signé and Yan~\cite[Lemma 2.10]{tree}. We apply the identity to an independent set of the original graph in each of its spanning trees.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose a maximum independent set $A$ of $G$. Lemma~\ref{sum} gives $n+|\operatorname{leaves}(T)|\ge2\alpha+1$ for each spanning tree $T$. If $n+L=2\alpha+1$, every such tree realizes equality. Every edge of $G$ belongs to a spanning tree and hence crosses the partition. The full star at any $a$ also extends to a spanning tree. Include the remaining vertices as isolated vertices, then add edges between components until the forest is connected. The degree condition in that tree gives $d_G(a)\le2$.
+
+A vertex $v$ occurs as a spanning-tree leaf precisely when $G-v$ is connected. Deleting a leaf from its tree proves one implication. For the reverse implication, attach $v$ by any incident edge to a spanning tree of $G-v$. As all leaves belong to $A$, every vertex outside $A$ is a cut vertex.
+
+Conversely, suppose the two conditions hold. In every spanning tree all edges cross the bipartition. The vertices of $A$ have tree degree at most two, and no vertex of $B$ can occur as a leaf. Lemma~\ref{sum} now gives $n+|\operatorname{leaves}(T)|=2|A|+1$ for every spanning tree. Taking the maximum and using the general bound for a maximum independent set yields
+\[
+  2\alpha+1\le n+L=2|A|+1\le2\alpha+1.
+\]
+Thus $|A|=\alpha$. Substitution of $n=|A|+|B|$ gives the asserted leaf count.
+\end{proof}
+
+\paragraph{Formal verification.}
+The file \texttt{Solution.lean} proves both equivalences. The statements use Mathlib's simple graphs, independent sets, degrees and connected induced subgraphs. Spanning trees are subgraphs on the same vertex type. The bipartite number is obtained by maximizing over the subsets with a proper two-coloring. Independent enumeration of all 252 connected bipartite graphs of orders three through eight found 23 attaining equality. The partition test agreed in each case.
+
+\paragraph{Disclosure.}
+An AI assistant helped develop the argument, write and verify the Lean proof, and prepare the manuscript.
+\clearpage
+\begin{thebibliography}{5}
+\raggedright\Urlmuskip=0mu plus 1mu\relax
+\bibitem{dw} E. DeLaViña and B. Waller, \emph{Spanning Trees with Many Leaves and Average Distance}, Electronic Journal of Combinatorics 15 (2008), R33, Theorem~3 and p.~14. \url{https://doi.org/10.37236/757}.
+\bibitem{tree} R. Montgomery, M. Pavez-Signé and J. Yan, \emph{Ramsey numbers of trees}, arXiv:2509.07934 (2025), Lemma~2.10. \url{https://arxiv.org/abs/2509.07934}.
+\bibitem{lemanska} M. Lemańska, \emph{Lower bound on the weakly connected domination number of a tree}, Australasian Journal of Combinatorics 37 (2007), 67--71. \url{https://ajc.maths.uq.edu.au/pdf/37/ajc_v37_p067.pdf}.
+\bibitem{fajt} S. Fajtlowicz, matching bound (1996), recorded with proof in E. DeLaViña, \emph{Written on the Wall II: Conjectures of Graffiti.pc}, entry 1. \url{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/}.
+\bibitem{treelean} vjdad4m, \emph{Equality in Graffiti.pc 177 on trees}, November 26, 2026. The declarations \texttt{degree\_sum\_slack} and \texttt{equality\_iff} give the tree identity and classification. \url{https://github.com/vjdad4m/maths/blob/5da8db1597ad19c2288ac32956783cd92c6daf1f/graffiti-177/TreeEquality.lean}.
+\end{thebibliography}
+\end{document}

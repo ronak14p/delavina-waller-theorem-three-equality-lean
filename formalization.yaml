@@ -1,0 +1,114 @@
+version: v0.4
+project:
+  name: Bipartite equality in the spanning-tree leaf bound of DeLaViña and Waller
+  description: A cut-vertex characterization of equality on all connected bipartite
+    graphs, and an order-based equality criterion on arbitrary connected graphs.
+  authors:
+  - Ronak Patel (Avon Labs)
+  responsible_maintainers:
+  - Ronak Patel (Avon Labs)
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C05
+  - 05C69
+  - 05C75
+sources:
+- title: Bipartite equality in the spanning-tree leaf bound of DeLaViña and Waller
+  authors:
+  - Ronak Patel (Avon Labs)
+  type: original-proof
+  relationship: other
+  location: Accompanying manuscript, paper.pdf
+- title: Spanning Trees with Many Leaves and Average Distance
+  authors:
+  - Ermelinda DeLaViña
+  - Bill Waller
+  type: paper
+  relationship: background
+  location: https://doi.org/10.37236/757
+- title: Ramsey numbers of trees
+  authors:
+  - Richard Montgomery
+  - Matías Pavez-Signé
+  - Jun Yan
+  type: paper
+  relationship: background
+  location: https://arxiv.org/abs/2509.07934
+- title: Lower bound on the weakly connected domination number of a tree
+  authors:
+  - Magdalena Lemańska
+  type: paper
+  relationship: background
+  location: https://ajc.maths.uq.edu.au/pdf/37/ajc_v37_p067.pdf
+- title: Matching bound recorded in Written on the Wall II, entry 1
+  authors:
+  - Siemion Fajtlowicz
+  type: other
+  relationship: background
+  location: https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/
+- title: Equality in Graffiti.pc 177 on trees
+  type: other
+  authors:
+  - vjdad4m
+  location: https://github.com/vjdad4m/maths/blob/5da8db1597ad19c2288ac32956783cd92c6daf1f/graffiti-177/TreeEquality.lean
+  relationship: background
+  note: Proves the tree degree-slack identity and the tree equality criterion. The
+    accompanying manuscript establishes the graph-level extension.
+related_formalizations:
+- id: https://github.com/vjdad4m/maths/blob/5da8db1597ad19c2288ac32956783cd92c6daf1f/graffiti-177/TreeEquality.lean
+  relationship: Earlier Lean proof of the tree subclass and the algebraically equivalent
+    tree degree identity.
+  note: The connected bipartite and general order-equality classifications extend
+    the tree result.
+status:
+  scope: Finite connected simple graphs of order at least two. The bipartite case
+    of the original Theorem 3 equality question.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: Codex
+    tool_setup: Graph enumeration during discovery, structural proof development,
+      Lean 4, leanchecker, and Comparator.
+    cost:
+      wall_time: Less than one day
+      spend_usd: not tracked
+      hardware: Local workstation
+    prompting_notes: Find and formally verify a solution to an open mathematical problem.
+  spend_usd: not tracked
+  notes: An AI assistant helped develop the argument, implement and check the proof,
+    and prepare the manuscript.
+fidelity:
+  divergences: The DeLaViña–Waller equation uses the maximum order of an induced bipartite
+    subgraph. The classification of that equation here assumes the input graph is
+    bipartite. A separate theorem characterizes equality with graph order on unrestricted
+    connected inputs.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Local formal verification. Independent human peer review is pending.
+alignment:
+  namespace: LeafEquality
+  statements:
+  - source: Theorem 1
+    lean: LeafEquality.order_equality_iff
+    module: Solution
+    status: proved
+    note: Equality using the full graph order.
+  - source: Bipartite specialization of Theorem 1
+    lean: LeafEquality.bipartite_equality_iff
+    module: Solution
+    status: proved
+    note: Bipartite case of the equality question after Theorem 3 of DeLaViña and
+      Waller.
+acknowledgements: Lean and Mathlib contributors.
